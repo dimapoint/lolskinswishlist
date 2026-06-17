@@ -1,0 +1,112 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// Tablas requeridas por Better Auth
+model User {
+  id            String    @id
+  name          String
+  email         String    @unique
+  emailVerified Boolean
+  image         String?
+  createdAt     DateTime
+  updatedAt     DateTime
+  sessions      Session[]
+  accounts      Account[]
+
+  wishlistItems     WishlistItem[]
+  notifications     Notification[]
+  pushSubscriptions PushSubscription[]
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String   @unique
+  createdAt DateTime
+  updatedAt DateTime
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime
+  updatedAt             DateTime
+}
+
+model Verification {
+  id         String    @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime?
+  updatedAt  DateTime?
+}
+
+// Modelos de la aplicación
+model WishlistItem {
+  id           Int       @id @default(autoincrement())
+  userId       String
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  skinId       Int
+  skinName     String
+  championName String
+  imageUrl     String
+  priceRp      Int
+  addedAt      DateTime  @default(now())
+  purchasedAt  DateTime?
+
+  @@unique([userId, skinId])
+}
+
+model SkinSale {
+  id              Int            @id @default(autoincrement())
+  skinId          Int
+  discountPercent Int
+  startDate       DateTime
+  endDate         DateTime
+  detectedAt      DateTime       @default(now())
+  notifications   Notification[]
+
+  @@unique([skinId, startDate])
+}
+
+model Notification {
+  id      Int      @id @default(autoincrement())
+  userId  String
+  user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  skinId  Int
+  saleId  Int
+  sale    SkinSale @relation(fields: [saleId], references: [id])
+  sentAt  DateTime @default(now())
+  channel String
+}
+
+model PushSubscription {
+  id        Int      @id @default(autoincrement())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  endpoint  String   @unique
+  p256dh    String
+  auth      String
+  createdAt DateTime @default(now())
+}

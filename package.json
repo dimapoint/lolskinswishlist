@@ -1,0 +1,37 @@
+{
+  "name": "lolskinswishlist",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "^7.8.0",
+    "@prisma/client": "^7.0.0",
+    "@types/pg": "^8.20.0",
+    "better-auth": "^1.0.0",
+    "next": "^16.0.0",
+    "pg": "^8.21.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "resend": "^6.12.4",
+    "web-push": "^3.6.7"
+  },
+  "devDependencies": {
+    "prisma": "^7.0.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/web-push": "^3.6.4",
+    "typescript": "^5.7.0",
+    "happy-dom": "^15.0.0",
+    "eslint": "^9.0.0",
+    "eslint-config-next": "^16.0.0"
+  },
+  "trustedDependencies": [
+    "unrs-resolver"
+  ]
+}
